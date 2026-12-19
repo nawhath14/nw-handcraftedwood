@@ -748,10 +748,10 @@
         document.getElementById('googleUserBar').style.display = 'block';
         document.getElementById('googleUserBar').innerText = 'เข้าสู่ระบบแล้ว: ' + res.googleEmail;
 
-        renderMemberResult(res.member); {
+        if (res.linked && res.member && res.member.found) {
           document.getElementById('linkAccountBox').style.display = 'none';
-          document.getElementById('searchInput').value = res.member.memberId;
-          handleSearch();
+          document.getElementById('lookupAlert').style.display = 'none';
+          renderMemberResult(res.member);
         } else {
           document.getElementById('linkAccountBox').style.display = 'block';
           if (res.googleName) document.getElementById('regName').value = res.googleName;
