@@ -390,10 +390,12 @@
               <div id="linkAlert" class="alert"></div>
             </div>
 
+            <div style="display:none;">
             <label for="searchInput">ค้นหาบัญชีของคุณ (กด Enter เพื่อค้นหาได้ทันที)</label>
             <input type="text" id="searchInput" placeholder="พิมพ์รหัสสมาชิก (เช่น NW-001) ชื่อ หรือเบอร์โทร" onkeypress="if(event.key==='Enter') handleSearch()">
             <button class="btn-primary" id="btnSearch" onclick="handleSearch()">ตรวจสอบแต้มสะสม</button>
-
+              </div>
+            
             <div id="lookupAlert" class="alert"></div>
 
             <div id="memberResult" class="result-box">
@@ -916,6 +918,11 @@
     }
 
     function handleSearch() {
+      if (!currentGoogleToken) {
+        showAlert('lookupAlert', 'กรุณากดลงชื่อเข้าใช้ด้วย Google ก่อนตรวจสอบแต้มสะสมครับ', false);
+        return;
+      }
+
       const q = document.getElementById('searchInput').value;
       const btn = document.getElementById('btnSearch');
       document.getElementById('lookupAlert').style.display = 'none';
@@ -923,7 +930,7 @@
       btn.innerText = 'กำลังค้นหา...';
       btn.disabled = true;
 
-      callApi('lookupMember', { query: q }).then(function(res) {
+      callApi('lookupMember', { query: q, idToken: currentGoogleToken }).then(function(res) {
         btn.innerText = 'ตรวจสอบแต้มสะสม';
         btn.disabled = false;
 
