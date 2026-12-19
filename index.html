@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NW Handcrafted Wood | งานไม้ภาวนาและเครือข่ายปลูกป่า</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root {
+      --forest-deep: #18361a;
+      --forest-main: #2d5a30;
+      --forest-soft: #ebe2d3;
+      --wood-accent: #8c5832;
+      --wood-light: #e8dccb;
+      --earth-bg: #f3ece1;
+      --text-dark: #222922;
+      --text-muted: #554f47;
+      --border: #d8cbb8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: 'Prompt', sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-color: var(--earth-bg);
+      color: var(--text-dark);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    img { max-width: 100%; display: block; }
+    h1, h2, h3, h4 { text-wrap: balance; overflow-wrap: break-word; word-wrap: break-word; }
+    p, div, span, a, label { overflow-wrap: break-word; word-wrap: break-word; }
+    p { text-wrap: pretty; }
+    .nowrap-chunk { display: inline-block; white-space: nowrap; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      width: 100%;
+      background: rgba(247, 241, 232, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px clamp(16px, 4vw, 40px);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-logo {
+      font-weight: 700; font-size: clamp(0.92rem, 2vw, 1.05rem); color: var(--forest-deep);
+      text-decoration: none; letter-spacing: 0.5px; display: flex; align-items: center; gap: 12px;
+      min-width: 0; cursor: pointer;
+    }
+    .brand-logo-img { width: 48px; height: 48px; border-radius: 50%; object-fit: contain; flex-shrink: 0; }
+    .nav-links { display: flex; gap: clamp(10px, 2vw, 18px); align-items: center; flex-shrink: 0; }
+    .nav-links a { text-decoration: none; color: var(--text-dark); font-size: 0.88rem; font-weight: 500; transition: color 0.2s; white-space: nowrap; cursor: pointer; }
+    .nav-links a:hover { color: var(--forest-main); }
+    .nav-cta { background: var(--forest-main); color: #fff !important; padding: 7px 14px; border-radius: 20px; font-size: 0.84rem !important; }
+
+    /* Hero Banner */
+    .hero {
+      position: relative; width: 100%; min-height: clamp(460px, 72vh, 720px);
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      color: #fff; padding: clamp(48px, 8vw, 80px) clamp(16px, 5vw, 32px);
+      background: linear-gradient(rgba(20, 40, 22, 0.58), rgba(20, 40, 22, 0.72)),
+                  url('https://lh3.googleusercontent.com/d/1YegeJn8nDVV9M9Pzhz_D7YRkiRt-cyUH') center/cover no-repeat;
+    }
+    .hero-inner { width: 100%; max-width: 820px; margin: 0 auto; }
+    .hero-tag { display: inline-block; border: 1px solid rgba(255,255,255,0.6); padding: 4px 14px; border-radius: 20px; font-size: clamp(0.72rem, 1.8vw, 0.8rem); letter-spacing: 1px; margin-bottom: 16px; white-space: nowrap; }
+    .hero h1 { font-size: clamp(1.6rem, 3.8vw, 2.75rem); font-weight: 600; margin: 0 0 14px; line-height: 1.3; }
+    .hero p { font-size: clamp(0.92rem, 2vw, 1.08rem); opacity: 0.92; margin: 0 auto 28px; max-width: 720px; font-weight: 300; line-height: 1.65; }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-hero-main { background: var(--wood-accent); color: #fff; text-decoration: none; padding: 13px 26px; border-radius: 30px; font-weight: 600; font-size: 0.95rem; box-shadow: 0 4px 15px rgba(0,0,0,0.25); max-width: 100%; text-align: center; cursor: pointer; border: none; white-space: nowrap; }
+    .btn-hero-sub { background: rgba(255,255,255,0.16); color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,0.7); padding: 13px 24px; border-radius: 30px; font-weight: 500; font-size: 0.95rem; max-width: 100%; text-align: center; cursor: pointer; white-space: nowrap; }
+
+    /* Section Layout */
+    .section { width: 100%; max-width: 1180px; margin: 0 auto; padding: clamp(44px, 7vw, 72px) clamp(16px, 4vw, 32px); }
+    .section-head { text-align: center; max-width: 780px; margin: 0 auto clamp(28px, 4vw, 42px); }
+    .section-sub { color: var(--wood-accent); font-size: 0.82rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+    .section-title { font-size: clamp(1.35rem, 2.9vw, 1.75rem); color: var(--forest-deep); margin: 6px 0 12px; font-weight: 600; line-height: 1.35; }
+    .section-desc { color: var(--text-muted); font-size: clamp(0.9rem, 1.8vw, 0.96rem); margin: 0; line-height: 1.65; }
+
+    /* About Split Section */
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 40px); align-items: center; }
+    .about-img { width: 100%; height: clamp(240px, 34vw, 380px); object-fit: cover; border-radius: 16px; box-shadow: 0 10px 28px rgba(0,0,0,0.08); }
+    .about-text { min-width: 0; }
+    .about-text h3 { color: var(--forest-deep); font-size: clamp(1.2rem, 2.4vw, 1.4rem); margin: 6px 0 14px; line-height: 1.4; }
+    .about-text p { color: var(--text-muted); font-size: 0.95rem; margin: 0 0 12px; line-height: 1.7; }
+    .quote-box { border-left: 3px solid var(--wood-accent); padding: 12px 16px; background: #faf5ee; border-radius: 0 10px 10px 0; font-size: 0.92rem; color: var(--forest-deep); margin-top: 16px; line-height: 1.6; }
+
+    /* 3 Pillars */
+    .pillars-wrap { width: 100%; background: var(--wood-light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .pillars-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .pillar-card { background: #fffdfa; padding: 28px 22px; border-radius: 16px; border: 1px solid #dfd3c3; box-shadow: 0 4px 16px rgba(0,0,0,0.03); min-width: 0; }
+    .pillar-num { font-size: 0.82rem; font-weight: 700; color: var(--wood-accent); margin-bottom: 8px; letter-spacing: 0.4px; }
+    .pillar-card h4 { margin: 0 0 10px; font-size: 1.12rem; color: var(--forest-deep); line-height: 1.35; }
+    .pillar-card p { margin: 0; font-size: 0.9rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* Gallery Grid */
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .gal-item { position: relative; border-radius: 14px; overflow: hidden; height: clamp(220px, 24vw, 270px); box-shadow: 0 4px 14px rgba(0,0,0,0.06); min-width: 0; cursor: pointer; display: block; text-decoration: none; }
+    .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .gal-item:hover img { transform: scale(1.05); }
+    .gal-caption { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(18, 36, 19, 0.9)); color: #fff; padding: 36px 14px 14px; font-size: 0.86rem; font-weight: 500; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; line-height: 1.4; }
+    .gal-caption-title { flex: 1; min-width: 0; text-wrap: balance; }
+    .gal-more { font-size: 0.74rem; background: rgba(255,255,255,0.22); padding: 4px 10px; border-radius: 12px; white-space: nowrap; flex-shrink: 0; }
+
+    /* Sub-page Styles */
+    .subpage-view { display: none; min-height: 75vh; }
+    .subpage-view.active { display: block; }
+    .sub-hero { width: 100%; min-height: clamp(380px, 58vh, 580px); display: flex; align-items: flex-end; padding: clamp(36px, 6vw, 64px) clamp(16px, 4vw, 32px); color: #fff; background-size: cover; background-position: center; background-repeat: no-repeat; }
+    .sub-hero-inner { width: 100%; max-width: 1180px; margin: 0 auto; }
+    .sub-hero h1 { margin: 0; font-size: clamp(1.55rem, 3.6vw, 2.4rem); line-height: 1.3; max-width: 960px; }
+    .back-btn { display: inline-flex; align-items: center; gap: 6px; background: #fffdfa; color: var(--forest-deep); border: 1px solid var(--border); padding: 9px 18px; border-radius: 24px; font-size: 0.88rem; font-weight: 500; cursor: pointer; text-decoration: none; margin-bottom: 24px; transition: background 0.2s; white-space: nowrap; }
+    .back-btn:hover { background: var(--wood-light); }
+    .sub-content { max-width: 1180px; margin: 0 auto; padding: clamp(28px, 5vw, 48px) clamp(16px, 4vw, 32px) 64px; }
+    .sub-card { background: #fffdfa; border: 1px solid var(--border); border-radius: 16px; padding: clamp(20px, 4vw, 36px); box-shadow: 0 6px 20px rgba(0,0,0,0.04); margin-bottom: 22px; }
+    .sub-card h3 { color: var(--forest-deep); margin: 0 0 12px; font-size: clamp(1.15rem, 2.4vw, 1.35rem); line-height: 1.35; }
+    .sub-card p { color: var(--text-muted); font-size: 0.96rem; margin: 0 0 14px; line-height: 1.7; }
+    .sub-card p:last-child { margin-bottom: 0; }
+    .sub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+    .sub-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+    .sub-feature { background: #f6efe4; border: 1px solid #dfd3c2; border-radius: 12px; padding: 20px; }
+    .sub-feature h4 { margin: 0 0 8px; color: var(--wood-accent); font-size: 1.02rem; line-height: 1.35; }
+    .sub-feature p { margin: 0; font-size: 0.9rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* Interactive Loyalty Hub */
+    .loyalty-bg { width: 100%; background: var(--forest-soft); border-top: 1px solid var(--border); }
+    .loyalty-container { width: 100%; max-width: 720px; margin: 0 auto; }
+
+    .stats-card { background: #fffdfa; border-radius: 16px; padding: clamp(16px, 3vw, 24px); box-shadow: 0 6px 20px rgba(0,0,0,0.05); border: 1px solid var(--border); margin-bottom: 18px; }
+    .stats-title { font-size: 0.9rem; font-weight: 600; color: var(--forest-deep); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; text-align: center; }
+    .stat-box { background: #f2eadf; padding: 12px 6px; border-radius: 12px; min-width: 0; }
+    .stat-num { font-size: clamp(1.1rem, 3vw, 1.4rem); font-weight: 700; color: var(--forest-deep); line-height: 1.25; }
+    .stat-label { font-size: clamp(0.72rem, 1.8vw, 0.78rem); color: var(--text-muted); white-space: nowrap; }
+    .trip-banner { margin-top: 14px; font-size: 0.84rem; color: var(--wood-accent); background: #f6efe4; padding: 12px 14px; border-radius: 10px; border: 1px solid #e2d5c1; line-height: 1.65; }
+
+    .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .tab-btn { padding: 12px 10px; border: 1px solid var(--border); background: #fffdfa; color: var(--text-muted); border-radius: 12px; font-size: clamp(0.84rem, 2.2vw, 0.92rem); font-weight: 500; cursor: pointer; transition: all 0.2s; text-align: center; white-space: nowrap; }
+    .tab-btn.active { background: var(--forest-main); color: #fff; border-color: var(--forest-main); font-weight: 600; box-shadow: 0 4px 12px rgba(45,90,48,0.22); }
+
+    .panel { background: #fffdfa; border-radius: 16px; padding: clamp(18px, 3vw, 24px) clamp(14px, 3vw, 22px); box-shadow: 0 6px 20px rgba(0,0,0,0.05); border: 1px solid var(--border); display: none; }
+    .panel.active { display: block; }
+
+    label { display: block; font-size: 0.86rem; font-weight: 500; margin-bottom: 5px; color: var(--forest-deep); }
+    input[type="text"], select { width: 100%; max-width: 100%; padding: 11px 13px; border: 1px solid #cbbfad; border-radius: 10px; font-size: 16px; margin-bottom: 14px; background: #fff; color: var(--text-dark); }
+    input:focus, select:focus { outline: none; border-color: var(--forest-main); }
+
+    /* Multi-product row styles (ORD + Product) */
+    .product-row { background: #faf5ee; border: 1px solid #dfd3c2; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    .product-row-inner { display: grid; grid-template-columns: 135px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+    .product-row-inner input.reg-order-input,
+    .product-row-inner select.reg-product-select { margin-bottom: 0; }
+    .btn-remove-prod { background: #fdeaea; color: #8f1d1d; border: 1px solid #f5c2c2; border-radius: 10px; padding: 11px 12px; font-size: 0.84rem; font-weight: 500; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .btn-remove-prod:hover { background: #f9d6d6; }
+    .custom-prod-wrap { margin-top: 8px; display: none; }
+    .custom-prod-wrap input { margin-bottom: 0; }
+    .btn-add-prod { width: 100%; padding: 10px 14px; margin-top: 2px; margin-bottom: 16px; background: #f6efe4; color: var(--forest-deep); border: 1.5px dashed var(--wood-accent); border-radius: 10px; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .btn-add-prod:hover { background: var(--wood-light); }
+
+    .check-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; background: #fff; padding: 10px 12px; border-radius: 9px; border: 1px solid #dfd3c2; cursor: pointer; }
+    .check-row input[type="checkbox"] { width: 18px; height: 18px; flex-shrink: 0; margin-top: 3px; accent-color: var(--forest-main); }
+    .check-row span { font-size: 0.85rem; color: var(--text-dark); min-width: 0; line-height: 1.55; }
+
+    .btn-primary { width: 100%; padding: 13px 18px; background: var(--forest-main); color: #fff; border: none; border-radius: 10px; font-size: 0.96rem; font-weight: 600; cursor: pointer; }
+    .btn-primary:hover { background: var(--forest-deep); }
+    .btn-wood { width: 100%; padding: 12px 18px; background: var(--wood-accent); color: #fff; border: none; border-radius: 10px; font-size: 0.92rem; font-weight: 500; cursor: pointer; }
+
+    /* Member Result */
+    .result-box { margin-top: 20px; border-top: 1px dashed var(--border); padding-top: 18px; display: none; }
+    .member-badge { display: inline-block; background: var(--wood-accent); color: #fff; font-size: 0.78rem; padding: 3px 12px; border-radius: 20px; font-weight: 600; }
+    .member-name { font-size: 1.25rem; font-weight: 700; margin: 6px 0 2px; color: var(--forest-deep); }
+    .member-status { font-size: 0.84rem; color: var(--forest-main); font-weight: 500; margin-bottom: 14px; }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi-item { background: #f2eadf; padding: 13px 10px; border-radius: 12px; text-align: center; min-width: 0; }
+    .kpi-item.highlight { background: #e8f4e8; border: 1.5px solid var(--forest-main); }
+    .kpi-val { font-size: clamp(1.2rem, 3vw, 1.45rem); font-weight: 700; color: var(--forest-deep); }
+    .kpi-txt { font-size: 0.78rem; color: var(--text-muted); }
+
+    .progress-wrap { background: #e6dfd3; border-radius: 20px; height: 12px; overflow: hidden; margin: 6px 0; }
+    .progress-bar { background: var(--forest-main); height: 100%; width: 0%; transition: width 0.4s ease; }
+    .progress-caption { font-size: 0.78rem; color: var(--text-muted); text-align: right; margin-bottom: 16px; }
+
+    .history-box { background: #f6f0e7; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; }
+    .history-title { font-size: 0.84rem; font-weight: 600; color: var(--forest-deep); margin-bottom: 8px; }
+    .history-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; font-size: 0.82rem; padding: 6px 0; border-bottom: 1px dashed #dfd3c2; }
+    .history-item > div:first-child { min-width: 0; flex: 1; }
+    .history-item:last-child { border-bottom: none; }
+    .ord-tag { font-weight: 600; color: var(--wood-accent); margin-right: 6px; }
+
+    .alert { padding: 11px 13px; border-radius: 9px; font-size: 0.84rem; margin-top: 12px; display: none; }
+    .alert.success { background: #e3f5e5; color: #195420; border: 1px solid #b5dfc0; }
+    .alert.error { background: #fdeaea; color: #8f1d1d; border: 1px solid #f5c2c2; }
+
+    .admin-box { display: none; margin-top: 20px; background: #fffdfa; border: 1.5px solid var(--wood-accent); border-radius: 14px; padding: 18px; }
+    .link-output { width: 100%; font-size: 0.78rem; background: #f4eee4; color: #222; padding: 9px; border: 1px solid #cbbfad; border-radius: 8px; margin-bottom: 8px; }
+
+    /* Footer */
+    .footer { width: 100%; background: var(--forest-deep); color: rgba(255,255,255,0.88); padding: 44px 20px; text-align: center; }
+    .footer h3 { margin: 0 0 8px; font-size: 1.2rem; color: #fff; }
+    .footer p { margin: 4px 0; font-size: 0.86rem; opacity: 0.85; line-height: 1.6; }
+    .footer-links { margin-top: 16px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+    .footer-links a { color: #d8ead9; text-decoration: none; font-size: 0.85rem; border-bottom: 1px solid rgba(255,255,255,0.3); cursor: pointer; white-space: nowrap; }
+
+    /* Tablet / iPad */
+    @media (max-width: 1024px) {
+      .pillars-grid, .gallery-grid, .sub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gal-item:last-child { grid-column: span 2; height: 270px; }
+    }
+
+    /* Mobile */
+    @media (max-width: 767px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .about-grid, .pillars-grid, .gallery-grid, .sub-grid, .sub-grid-2 { grid-template-columns: minmax(0, 1fr); }
+      .gal-item:last-child { grid-column: auto; height: 230px; }
+      .hero-btns a { width: 100%; }
+      .product-row-inner { grid-template-columns: minmax(0, 1fr) auto; }
+      .product-row-inner input.reg-order-input { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a class="brand-logo" onclick="goHome('top')">
+      <img src="https://lh3.googleusercontent.com/d/1QJ_ZRPsz2pAKY7gOMCwlKMPQK5tmnfLi" alt="NW Handcrafted Wood Logo" class="brand-logo-img">
+    </a>
+    <div class="nav-links">
+      <a onclick="goHome('about')">เรื่องราวของเรา</a>
+      <a onclick="goHome('pillars')">สิ่งที่เราทำ</a>
+      <a onclick="goHome('gallery')">ผลงาน & ผืนป่า</a>
+      <a onclick="goHome('loyalty')" class="nav-cta">เช็กแต้มปลูกป่า</a>
+    </div>
+  </nav>
+
+  <!-- ==================== หน้าหลัก (Home View) ==================== -->
+  <main id="home-view">
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="hero-tag">NW HANDCRAFTED WOOD • งานไม้ภาวนา</div>
+        <h1>ทุกชิ้นงานไม้ทำมือ<br>คือการร่วมคืนชีวิตให้ผืนป่า</h1>
+        <p>ชุบชีวิตเศษไม้เก่าและกิ่งไม้จากป่า ผสานวิถีกสิกรรมธรรมชาติ เพื่อส่งต่อต้นไม้กลับคืนสู่พื้นที่ต้นน้ำร่วมกับชุมชน</p>
+        <div class="hero-btns">
+          <a href="#loyalty" class="btn-hero-main">เช็กแต้ม & ป้ายต้นไม้ของคุณ</a>
+          <a href="#about" class="btn-hero-sub">รู้จักแนวคิดของ NW</a>
+        </div>
+      </div>
+    </header>
+
+    <section id="about" class="section">
+      <div class="about-grid">
+        <img class="about-img" src="https://lh3.googleusercontent.com/d/1eruBTE47COsy-bUQWK3vKd4C7xXJKXDT" alt="งานไม้ทำมือ NW">
+        <div class="about-text">
+          <div class="section-sub">OUR PHILOSOPHY</div>
+          <h3>จากเศษไม้เกินจำเป็น สู่การนำมาสร้างคุณค่า ที่เติบโตต่อในผืนป่า</h3>
+          <p>
+            <strong>NW Handcrafted Wood</strong> เกิดจากความตั้งใจที่จะทำงานไม้ในฐานะการฝึกสติ (งานไม้ภาวนา) โดยการคัดสรรเศษไม้คุณภาพดีจากโรงฟืนและไม้จากการตัดสางขยายระยะ มาออกแบบและขัดแต่งด้วยมืออย่างพิถีพิถัน เคลือบผิวด้วยขี้ผึ้งธรรมชาติและน้ำมัน Food-safe 100%
+          </p>
+          <p>
+            เราเชื่อว่าเมื่อเราหยิบยืมทรัพยากรจากป่ามาสร้างคุณค่าในบ้าน เราควรส่งคืนชีวิตกลับไปให้ผืนดิน รายได้และคะแนนสะสมจากทุกชิ้นงานจึงถูกเปลี่ยนเป็นกล้าไม้และทริปอาสาปลูกป่าในพื้นที่เครือข่ายกสิกรรมธรรมชาติ
+          </p>
+          <div class="quote-box">
+            “รู้เฉพาะหน้า เห็นตามความเป็นจริง ทำไปตามนั้น และทำอย่างสม่ำเสมอต่อเนื่อง”
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pillars" class="pillars-wrap">
+      <div class="section">
+        <div class="section-head">
+          <div class="section-sub">WHAT WE DO</div>
+          <h2 class="section-title">3 เรื่องหลักของ NW Handcrafted Wood</h2>
+          <p class="section-desc">เชื่อมโยงงานช่างไม้ การใช้ทรัพยากรอย่างรู้คุณค่า และการฟื้นฟูระบบนิเวศ</p>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-num">01 / HANDCRAFTED WOOD</div>
+            <h4>งานไม้ทำมือปลอดสารเคมี</h4>
+            <p>เขียงไม้สัก Forest Strata, เขียง End Grain และอุปกรณ์กาแฟ ที่โชว์ลวดลายธรรมชาติของเนื้อไม้ ปลอดภัยต่ออาหารและใช้งานได้ยาวนาน</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">02 / FOREST POINTS</div>
+            <h4>ทุกยอดซื้อ = ต้นไม้ต้นใหม่</h4>
+            <p>ทุกๆ 100 บาท รับ 1 แต้มสะสม เมื่อครบเกณฑ์ ทีมงาน NW จะจัดเตรียมกล้าไม้ท้องถิ่นและสลักชื่อของคุณลงบนป้ายไม้เพื่อนำไปปลูกจริง</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">03 / COMMUNITY VOLUNTEER</div>
+            <h4>ชวนกันลงพื้นที่ปลูกป่า</h4>
+            <p>เปิดพื้นที่ให้ผู้สนับสนุนงานไม้ได้เดินทางไปสัมผัสวิถีชุมชน ร่วมปลูกป่า ทำฝายชะลอน้ำ และดูแลต้นไม้ด้วยมือตัวเอง</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="section-head">
+        <div class="section-sub">CRAFT & REFORESTATION</div>
+        <h2 class="section-title">ชิ้นงานไม้ & พื้นที่เครือข่ายปลูกป่า</h2>
+        <p class="section-desc">ส่วนหนึ่งของงานไม้ทำมือจากช็อป NW และพื้นที่ต้นน้ำที่เราตั้งใจร่วมฟื้นฟู (กดที่รูปเพื่อดูรายละเอียดแต่ละเรื่อง)</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gal-item" onclick="openSubpage('craft')">
+          <img src="https://lh3.googleusercontent.com/d/1lxkbkubAH7cF4elKU_VNVCyZ__AetUeJ" alt="งานไม้ทำมือ">
+          <div class="gal-caption">
+            <span class="gal-caption-title">งานไม้ทำมือ & สร้างจากเศษไม้</span>
+            <span class="gal-more">ดูเรื่องราว →</span>
+          </div>
+        </div>
+        <div class="gal-item" onclick="openSubpage('kitchen')">
+          <img src="https://lh3.googleusercontent.com/d/1R4Uc4d6XJEY3jurMFXwN63O4YfknDrDR" alt="อุปกรณ์คาเฟ่">
+          <div class="gal-caption">
+            <span class="gal-caption-title">kitchen ware & งานไม้สำหรับชา/กาแฟ</span>
+            <span class="gal-more">ดูเรื่องราว →</span>
+          </div>
+        </div>
+        <div class="gal-item" onclick="openSubpage('forest')">
+          <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80" alt="ปลูกป่าพื้นที่สูง">
+          <div class="gal-caption">
+            <span class="gal-caption-title">ภารกิจปลูกป่า: <span class="nowrap-chunk">ขุนสถาน</span> • <span class="nowrap-chunk">สบปืน</span> • <span class="nowrap-chunk">พะกอยวา</span> • <span class="nowrap-chunk">พรรณา</span></span>
+            <span class="gal-more">ดูเรื่องราว →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="loyalty" class="loyalty-bg">
+      <div class="section">
+        <div class="section-head" style="margin-bottom:28px;">
+          <div class="section-sub">MEMBER & FOREST TRACKER</div>
+          <h2 class="section-title">เช็กแต้มปลูกป่า & ตั้งชื่อป้ายต้นไม้</h2>
+          <p class="section-desc">ตรวจสอบจำนวนต้นไม้ของคุณ ดูประวัติชิ้นงานไม้ที่สะสม หรือลงทะเบียนรับแต้มใหม่</p>
+        </div>
+
+        <div class="loyalty-container">
+          <div class="stats-card">
+            <div class="stats-title">
+              <span>พลังร่วมสร้างป่าชาว NW (อัปเดตเรียลไทม์)</span>
+              <span id="ruleBadge" style="font-weight:400; font-size:0.78rem; color:#554f47;">กำลังโหลดข้อมูล...</span>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-box">
+                <div class="stat-num" id="statTrees">-</div>
+                <div class="stat-label">ต้นไม้ที่ปลูกได้</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num" id="statPoints">-</div>
+                <div class="stat-label">แต้มสะสมรวม</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num" id="statMembers">-</div>
+                <div class="stat-label">ผู้ร่วมสร้างป่า</div>
+              </div>
+            </div>
+            <div class="trip-banner">
+              <strong>อัปเดตภารกิจปลูกป่า:</strong> กำลังรวบรวมจำนวนต้นไม้และรายชื่อจิตอาสา เพื่อเตรียมลงพื้นที่เครือข่ายกสิกรรมธรรมชาติและศูนย์เรียนรู้ศาสตร์พอเพียง (<span class="nowrap-chunk">บ้านขุนสถาน</span> • <span class="nowrap-chunk">บ้านสบปืน</span> • <span class="nowrap-chunk">บ้านพะกอยวา</span> • <span class="nowrap-chunk">ศูนย์เรียนรู้ฯ พรรณา</span>)
+            </div>
+          </div>
+
+          <div class="tabs">
+            <button class="tab-btn active" id="btnTabLookup" onclick="switchTab('lookup', this)">เช็กแต้ม / ป้ายต้นไม้</button>
+            <button class="tab-btn" id="btnTabRegister" onclick="switchTab('register', this)">ลงทะเบียนรับแต้ม</button>
+          </div>
+
+          <div id="tab-lookup" class="panel active">
+            <div style="background:#f6efe4; padding:14px; border-radius:12px; border:1px solid #dfd3c2; margin-bottom:16px; text-align:center;">
+              <div style="font-size:0.86rem; font-weight:600; color:var(--forest-deep); margin-bottom:8px;">เข้าสู่ระบบด้วยบัญชี Google เพื่อดูแต้มของคุณ</div>
+              <div id="g_id_signin_btn" style="display:flex; justify-content:center;"></div>
+              <div id="googleUserBar" style="display:none; font-size:0.84rem; color:var(--forest-main); margin-top:8px;"></div>
+            </div>
+
+            <div id="linkAccountBox" style="display:none; background:#fffdfa; border:1.5px solid var(--wood-accent); padding:14px; border-radius:12px; margin-bottom:16px;">
+              <div style="font-size:0.86rem; font-weight:600; color:var(--wood-accent); margin-bottom:8px;">ผูกบัญชี Google กับรหัสสมาชิก NW เดิม (ทำครั้งเดียว)</div>
+              <label>รหัสสมาชิกเดิม *</label>
+              <input type="text" id="linkMemberId" placeholder="เช่น NW-001">
+              <label>เบอร์โทร / Line ID ที่เคยลงทะเบียน *</label>
+              <input type="text" id="linkContact" placeholder="ใช้ยืนยันตัวตน">
+              <button type="button" class="btn-wood" id="btnLinkGoogle" onclick="handleLinkGoogle()">ยืนยันผูกบัญชี NW</button>
+              <div id="linkAlert" class="alert"></div>
+            </div>
+
+            <label for="searchInput">ค้นหาบัญชีของคุณ (กด Enter เพื่อค้นหาได้ทันที)</label>
+            <input type="text" id="searchInput" placeholder="พิมพ์รหัสสมาชิก (เช่น NW-001) ชื่อ หรือเบอร์โทร" onkeypress="if(event.key==='Enter') handleSearch()">
+            <button class="btn-primary" id="btnSearch" onclick="handleSearch()">ตรวจสอบแต้มสะสม</button>
+
+            <div id="lookupAlert" class="alert"></div>
+
+            <div id="memberResult" class="result-box">
+              <span class="member-badge" id="resId">NW-001</span>
+              <div class="member-name" id="resName">-</div>
+              <div class="member-status" id="resStatus">-</div>
+
+              <div class="kpi-row">
+                <div class="kpi-item">
+                  <div class="kpi-val" id="resPoints">0</div>
+                  <div class="kpi-txt">แต้มสะสมทั้งหมด</div>
+                </div>
+                <div class="kpi-item highlight">
+                  <div class="kpi-val" id="resTrees">0 ต้น</div>
+                  <div class="kpi-txt">สิทธิ์ปลูกป่าของคุณ</div>
+                </div>
+              </div>
+
+              <div style="font-size:0.82rem; color:#222922;">ความคืบหน้าสู่ต้นไม้ต้นถัดไป</div>
+              <div class="progress-wrap"><div class="progress-bar" id="resProgress"></div></div>
+              <div class="progress-caption" id="resProgressText">-</div>
+
+              <div class="history-box">
+                <div class="history-title">ประวัติชิ้นงานไม้ NW ที่คุณร่วมสนับสนุน</div>
+                <div id="resHistoryList"></div>
+              </div>
+
+              <div style="background:#f6efe4; padding:16px; border-radius:12px; border:1px solid #dfd3c2;">
+                <div style="font-size:0.88rem; font-weight:600; color:var(--wood-accent); margin-bottom:10px;">ตั้งค่าป้ายชื่อต้นไม้ & ลงชื่อจิตอาสาปลูกป่า</div>
+                <input type="hidden" id="editRow">
+                <input type="hidden" id="editMemberId">
+
+                <label>เบอร์โทร / Line ID (เว้นว่างได้หากไม่ต้องการเปลี่ยน)</label>
+                <input type="text" id="editContact" placeholder="บันทึกไว้แล้ว">
+
+                <label>ชื่อที่ต้องการสลักบนป้ายไม้ติดต้นไม้</label>
+                <input type="text" id="editTreeTag" placeholder="ระบุชื่อที่อยากให้สลักบนป้าย">
+
+                <label>พื้นที่เครือข่ายกสิกรรมที่อยากร่วมปลูกป่า</label>
+                <select id="editArea">
+                  <option value="บ้านขุนสถาน">บ้านขุนสถาน</option>
+                  <option value="บ้านสบปืน">บ้านสบปืน</option>
+                  <option value="บ้านพะกอยวา">บ้านพะกอยวา</option>
+                  <option value="ศูนย์เรียนรู้ศาสตร์พอเพียงพรรณา">ศูนย์เรียนรู้ศาสตร์พอเพียงพรรณา</option>
+                  <option value="ไม่ระบุ">ไม่ระบุ (ให้ทีมงาน NW จัดสรรพื้นที่)</option>
+                </select>
+
+                <label class="check-row">
+                  <input type="checkbox" id="editVolunteer">
+                  <span><strong>สนใจร่วมทริปจิตอาสาลงพื้นที่ปลูกป่าด้วยตัวเอง</strong> (ให้ทีมงาน NW แจ้งข่าวเมื่อเปิดรับสมัครรอบปลูกป่า)</span>
+                </label>
+
+                <button class="btn-wood" id="btnSavePref" onclick="handleSavePref()">บันทึกข้อมูลป้ายต้นไม้</button>
+                <div id="prefAlert" class="alert"></div>
+              </div>
+            </div>
+          </div>
+
+<div id="tab-register" class="panel">
+            <!-- กล่องล็อกเมื่อยังไม่ล็อกอิน -->
+            <div id="regLoginLock" style="background:#f6efe4; padding:18px; border-radius:12px; border:1px solid #dfd3c2; text-align:center; margin-bottom:14px;">
+              <div style="font-size:0.95rem; font-weight:600; color:var(--forest-deep); margin-bottom:6px;">
+                กรุณาเข้าสู่ระบบด้วยบัญชี Google ก่อนสะสมแต้ม
+              </div>
+              <div style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">
+                เพื่อผูกคะแนนและประวัติการปลูกป่าเข้ากับบัญชีของคุณอย่างปลอดภัย
+              </div>
+              <button type="button" class="btn-wood" onclick="switchTab('lookup', document.getElementById('btnTabLookup'))">
+                ไปหน้าเข้าสู่ระบบด้วย Google
+              </button>
+            </div>
+
+            <!-- ฟอร์มลงทะเบียน (ซ่อนไว้จนกว่าจะล็อกอิน Google) -->
+            <div id="regFormContainer" style="display:none;">
+              <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px;">
+                สำหรับลูกค้าใหม่ หรือผู้ที่สแกน QR Code จากชิ้นงานไม้ เพื่อเปิดบัญชีสะสมแต้มปลูกป่ากับ NW
+              </div>
+
+              <label>ชื่อ / ชื่อเล่น (ระบุให้ตรงกับชื่อที่สั่งซื้อ) *</label>
+              <input type="text" id="regName" placeholder="เช่น พี่แมว, คุณต้น">
+
+              <label>เบอร์โทร หรือ Line ID *</label>
+              <input type="text" id="regContact" placeholder="สำหรับใช้ค้นหาแต้มและส่งภาพอัปเดตต้นไม้">
+
+              <label>รหัสสมาชิกเดิม (ถ้ามี)</label>
+              <input type="text" id="regMemberId" placeholder="เช่น NW-001 (หากสมัครใหม่ให้เว้นว่าง)">
+
+              <label>เลือกรายการสินค้าและเลขออเดอร์ (ORD-xxx)</label>
+              <div id="regProductList">
+                <div class="product-row">
+                  <div class="product-row-inner">
+                    <input type="text" class="reg-order-input" id="regOrderNo" placeholder="เช่น ORD-039">
+                    <select class="reg-product-select" id="regProductSelect" onchange="toggleCustomProductRow(this)">
+                      <option value="">-- เลือกชิ้นงานไม้ NW --</option>
+                    </select>
+                  </div>
+                  <div class="custom-prod-wrap" id="customProductWrap">
+                    <input type="text" class="reg-custom-product" id="regCustomProduct" placeholder="พิมพ์ชื่อชิ้นงานไม้ที่สั่งทำ">
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="btn-add-prod" onclick="addProductRow()">+ เพิ่มสินค้าและรหัส ORD อีกชิ้น</button>
+
+              <label>ชื่อที่อยากสลักบนป้ายต้นไม้</label>
+              <input type="text" id="regTreeTag" placeholder="เช่น ครอบครัวใจดี, ชื่อของคุณ">
+
+              <label>พื้นที่ปลูกป่าที่สนใจเข้าร่วมหรือสนับสนุน</label>
+              <select id="regArea">
+                <option value="บ้านขุนสถาน">บ้านขุนสถาน</option>
+                <option value="บ้านสบปืน">บ้านสบปืน</option>
+                <option value="บ้านพะกอยวา">บ้านพะกอยวา</option>
+                <option value="ศูนย์เรียนรู้ศาสตร์พอเพียงพรรณา">ศูนย์เรียนรู้ศาสตร์พอเพียงพรรณา</option>
+                <option value="ไม่ระบุ">ไม่ระบุ (ให้ทีมงาน NW จัดสรรพื้นที่)</option>
+              </select>
+
+              <label class="check-row">
+                <input type="checkbox" id="regVolunteer">
+                <span><strong>สนใจร่วมทริปจิตอาสาลงพื้นที่ปลูกป่าด้วยตัวเอง</strong></span>
+              </label>
+
+              <button class="btn-primary" id="btnReg" onclick="handleRegister()">ส่งข้อมูลลงทะเบียนรับแต้ม</button>
+              <div id="regAlert" class="alert"></div>
+            </div>
+          </div>
+
+          <div id="adminBox" class="admin-box">
+            <div style="font-size:0.9rem; font-weight:600; color:var(--forest-deep); margin-bottom:10px;">
+              โหมดผู้ดูแลร้าน NW: สร้างลิงก์กรอกข้อมูลล่วงหน้าให้ลูกค้า
+            </div>
+            <label>ชื่อลูกค้า (ตรงกับบิล)</label>
+            <input type="text" id="genName" placeholder="เช่น พี่แมว" oninput="buildPrefillUrl()">
+
+            <label>รหัสสมาชิกเดิม (ถ้ามี)</label>
+            <input type="text" id="genId" placeholder="เช่น NW-001" oninput="buildPrefillUrl()">
+
+            <label>สินค้าที่ซื้อ</label>
+            <select id="genItem" onchange="buildPrefillUrl()">
+              <option value="">-- ไม่ระบุ --</option>
+            </select>
+
+            <label>เลขออเดอร์ (เช่น ORD-039)</label>
+            <input type="text" id="genOrder" placeholder="เช่น ORD-039" oninput="buildPrefillUrl()">
+
+            <label>ลิงก์สำหรับส่งให้ลูกค้า</label>
+            <input type="text" id="generatedUrl" class="link-output" readonly>
+            <button type="button" class="btn-wood" onclick="copyGeneratedUrl()">คัดลอกลิงก์ส่งลูกค้า</button>
+            <div id="copyAlert" class="alert success">คัดลอกลิงก์เรียบร้อยแล้ว!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== หน้าย่อยที่ 1: งานไม้ทำมือ & สร้างจากเศษไม้ ==================== -->
+  <section id="subpage-craft" class="subpage-view">
+    <div class="sub-hero" style="background-image: linear-gradient(transparent, rgba(20, 40, 22, 0.85)), url('https://lh3.googleusercontent.com/d/1lxkbkubAH7cF4elKU_VNVCyZ__AetUeJ');">
+      <div class="sub-hero-inner">
+        <div class="hero-tag">CRAFT & UPCYCLING</div>
+        <h1>งานไม้ทำมือ & สร้างจากเศษไม้</h1>
+      </div>
+    </div>
+    <div class="sub-content">
+      <button class="back-btn" onclick="goHome('gallery')">← กลับหน้าหลัก</button>
+      <div class="sub-card">
+        <h3>หัวใจของงานไม้ภาวนา NW</h3>
+        <p>ชิ้นงานทุกชิ้นของ <strong>NW Handcrafted Wood</strong> เริ่มต้นจากการมองเห็นคุณค่าในเศษไม้เก่าและกิ่งไม้จากการตัดสางขยายระยะที่กำลังจะกลายเป็นฟืน นำมาออกแบบและขึ้นรูปด้วยเครื่องมือมือ (Hand Tools) เพื่อให้เกิดรูปทรงและเอกลักษณ์ที่เคารพธรรมชาติของเนื้อไม้</p>
+        <div class="sub-grid">
+          <div class="sub-feature">
+            <h4>คัดสรรเศษไม้มีคุณค่า</h4>
+            <p>ใช้ไม้เนื้อแข็งไทย เช่น ไม้สัก ไม้แดง ไม้ประดู่ ไม้ตะเคียน จากแหล่งไม้เหลือใช้และป่าปลูก ไม่มีการตัดไม้ใหญ่ใหม่</p>
+          </div>
+          <div class="sub-feature">
+            <h4>งานทำมือทีละชิ้น</h4>
+            <p>แต่ละชิ้นมีลวดลายและสัมผัสเฉพาะตัว ผ่านการเหลา ขัดละเอียด และเก็บรอยเสี้ยนด้วยความใส่ใจ</p>
+          </div>
+          <div class="sub-feature">
+            <h4>ปลอดภัยไร้สารเคมี</h4>
+            <p>เคลือบผิวด้วยน้ำมัน Mineral Oil และขี้ผึ้งธรรมชาติ (Beeswax) เกรด Food-safe 100%</p>
+          </div>
+        </div>
+      </div>
+      <button class="btn-primary" style="max-width:300px;" onclick="goHome('loyalty')">เช็กแต้มปลูกป่าของคุณ</button>
+    </div>
+  </section>
+
+  <!-- ==================== หน้าย่อยที่ 2: Kitchen ware & งานไม้สำหรับชา/กาแฟ ==================== -->
+  <section id="subpage-kitchen" class="subpage-view">
+    <div class="sub-hero" style="background-image: linear-gradient(transparent, rgba(20, 40, 22, 0.85)), url('https://lh3.googleusercontent.com/d/1R4Uc4d6XJEY3jurMFXwN63O4YfknDrDR');">
+      <div class="sub-hero-inner">
+        <div class="hero-tag">KITCHEN & CAFE WARE</div>
+        <h1>kitchen ware & งานไม้สำหรับชา/กาแฟ</h1>
+      </div>
+    </div>
+    <div class="sub-content">
+      <button class="back-btn" onclick="goHome('gallery')">← กลับหน้าหลัก</button>
+      <div class="sub-card">
+        <h3>งานไม้คู่ครัวและมุมชา/กาแฟ</h3>
+        <p>เราออกแบบเครื่องครัวและอุปกรณ์สำหรับมุมเครื่องดื่มให้ใช้งานได้จริง ทนทานต่อการใช้งานในชีวิตประจำวัน และช่วยเติมบรรยากาศอบอุ่นเป็นธรรมชาติให้กับพื้นที่ของคุณ</p>
+        <div class="sub-grid">
+          <div class="sub-feature">
+            <h4>เขียงไม้สัก & End Grain</h4>
+            <p>เขียงไม้สัก Forest Strata และเขียงประกบไม้ End Grain ช่วยถนอมคมมีดและโชว์ลวดลายไม้ธรรมชาติ</p>
+          </div>
+          <div class="sub-feature">
+            <h4>อุปกรณ์ชาและกาแฟ</h4>
+            <p>แท่นดริปกาแฟไม้สัก ถาดเสิร์ฟไม้ และที่รองชุดมัทฉะ เหมาะสำหรับบ้านและคาเฟ่สไตล์ธรรมชาติ</p>
+          </div>
+          <div class="sub-feature">
+            <h4>ดูแลรักษาง่าย</h4>
+            <p>เพียงล้างน้ำสะอาด ซับให้แห้ง ผึ่งลม และทาน้ำมัน/ขี้ผึ้งบำรุงไม้เป็นระยะ ก็ใช้งานได้ยาวนาน</p>
+          </div>
+        </div>
+      </div>
+      <button class="btn-primary" style="max-width:320px;" onclick="goHome('loyalty')">ลงทะเบียนรับแต้มจากชิ้นงานของคุณ</button>
+    </div>
+  </section>
+
+  <!-- ==================== หน้าย่อยที่ 3: ภารกิจปลูกป่า ==================== -->
+  <section id="subpage-forest" class="subpage-view">
+    <div class="sub-hero" style="background-image: linear-gradient(transparent, rgba(20, 40, 22, 0.85)), url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1400&q=80');">
+      <div class="sub-hero-inner">
+        <div class="hero-tag">REFORESTATION MISSION</div>
+        <h1>ภารกิจปลูกป่า: <span class="nowrap-chunk">เครือข่ายกสิกรรมธรรมชาติ</span><span class="nowrap-chunk">และศูนย์เรียนรู้ศาสตร์พอเพียง</span></h1>
+      </div>
+    </div>
+    <div class="sub-content">
+      <button class="back-btn" onclick="goHome('gallery')">← กลับหน้าหลัก</button>
+      <div class="sub-card">
+        <h3>คืนต้นไม้กลับสู่พื้นที่ต้นน้ำร่วมกับชุมชน</h3>
+        <p>ทุกคะแนนสะสมจากผู้สนับสนุนงานไม้ NW จะถูกแปรเปลี่ยนเป็นกล้าไม้ท้องถิ่นและสลักชื่อลงบนป้ายไม้ เพื่อนำไปปลูกจริงในพื้นที่เครือข่ายกสิกรรมธรรมชาติและศูนย์เรียนรู้ศาสตร์พอเพียง</p>
+        <div class="sub-grid-2">
+          <div class="sub-feature">
+            <h4>บ้านขุนสถาน</h4>
+            <p>พื้นที่ต้นน้ำสูง จ.น่าน ฟื้นฟูผืนป่าและร่วมจัดการน้ำในพื้นที่เกษตรธรรมชาติ</p>
+          </div>
+          <div class="sub-feature">
+            <h4>บ้านสบปืน</h4>
+            <p>ร่วมสนับสนุนการปลูกไม้ท้องถิ่นเพื่อสร้างความชุ่มชื้นและฟื้นฟูระบบนิเวศ</p>
+          </div>
+          <div class="sub-feature">
+            <h4>บ้านพะกอยวา</h4>
+            <p>พื้นที่เครือข่าย จ.ตาก ปลูกป่าและเชื่อมโยงองค์ความรู้การอยู่ร่วมกับป่าอย่างยั่งยืน</p>
+          </div>
+          <div class="sub-feature">
+            <h4>ศูนย์เรียนรู้ศาสตร์พอเพียงพรรณา</h4>
+            <p>บ้านบุ่งเตย ต.หมูสี อ.ปากช่อง จ.นครราชสีมา พื้นที่เรียนรู้ศาสตร์พระราชา กสิกรรมธรรมชาติ และการปลูกป่าประณีต</p>
+          </div>
+        </div>
+      </div>
+      <button class="btn-primary" style="max-width:320px;" onclick="goHome('loyalty')">ลงชื่อจิตอาสา & ตั้งชื่อป้ายต้นไม้</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <h3>NW Handcrafted Wood</h3>
+    <p>งานไม้ภาวนา • <span class="nowrap-chunk">เครือข่ายกสิกรรมธรรมชาติ</span><span class="nowrap-chunk">และศูนย์เรียนรู้ศาสตร์พอเพียง</span></p>
+    <p></p>
+    <div class="footer-links">
+      <a onclick="goHome('about')">เรื่องราวของเรา</a>
+      <a onclick="goHome('pillars')">สิ่งที่เราทำ</a>
+      <a onclick="goHome('loyalty')">เช็กแต้มปลูกป่า</a>
+    </div>
+  </footer>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyuri7KK2Pz9yvkX7472FGO3JcgeIZo-uDTHLQGOa1i5tLhMXdeJAUl9suQp8YCS1BSMA/exec';
+    const GOOGLE_CLIENT_ID = '67135698794-m301vap0lnofahs9hrm1s4vuem79qe2g.apps.googleusercontent.com';
+    const PREFILL_PARAMS = Object.fromEntries(new URLSearchParams(window.location.search));
+
+    let currentGoogleToken = '';
+    let currentGoogleEmail = '';
+    let ptsPerTreeGlobal = 10;
+    let baseWebAppUrl = window.location.href.split('?')[0];
+    let globalProducts = [];
+
+    async function callApi(action, data = {}) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, ...data })
+      });
+      return await res.json();
+    }
+
+    function openSubpage(pageId) {
+      document.getElementById('home-view').style.display = 'none';
+      document.querySelectorAll('.subpage-view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('subpage-' + pageId);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome(sectionId) {
+      document.querySelectorAll('.subpage-view').forEach(el => el.classList.remove('active'));
+      document.getElementById('home-view').style.display = 'block';
+      if (sectionId === 'top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    window.onload = function() {
+      if (PREFILL_PARAMS && PREFILL_PARAMS.admin === 'nw') {
+        document.getElementById('adminBox').style.display = 'block';
+      }
+
+      if (GOOGLE_CLIENT_ID && window.google) {
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: handleGoogleCredentialResponse
+        });
+        google.accounts.id.renderButton(
+          document.getElementById('g_id_signin_btn'),
+          { theme: 'outline', size: 'large', shape: 'pill', text: 'signin_with', locale: 'th' }
+        );
+      }
+
+      callApi('getInitialData').then(function(data) {
+        if (!data) return;
+        ptsPerTreeGlobal = data.ptsPerTree || 10;
+        globalProducts = data.products || [];
+
+        document.getElementById('statTrees').innerText = data.totalTrees + ' ต้น';
+        document.getElementById('statPoints').innerText = data.totalPoints;
+        document.getElementById('statMembers').innerText = data.totalMembers + ' คน';
+        document.getElementById('ruleBadge').innerText = data.ptsPerBaht + ' บ. = 1 แต้ม | ' + data.ptsPerTree + ' แต้ม = 1 ต้น';
+
+        populateProductDropdowns(globalProducts);
+        applyPrefillParams();
+        buildPrefillUrl();
+      }).catch(function(err) {
+        document.getElementById('ruleBadge').innerText = 'ไม่สามารถโหลดข้อมูลได้';
+        console.error(err);
+      });
+    };
+
+    function handleGoogleCredentialResponse(response) {
+      currentGoogleToken = response.credential;
+      callApi('loginWithGoogle', { idToken: currentGoogleToken }).then(function(res) {
+        if (!res.success) {
+          showAlert('lookupAlert', res.message, false);
+          return;
+        }
+        currentGoogleEmail = res.googleEmail;
+        document.getElementById('regLoginLock').style.display = 'none';
+        document.getElementById('regFormContainer').style.display = 'block';
+        document.getElementById('googleUserBar').style.display = 'block';
+        document.getElementById('googleUserBar').innerText = 'เข้าสู่ระบบแล้ว: ' + res.googleEmail;
+
+        if (res.linked && res.member && res.member.found) {
+          document.getElementById('linkAccountBox').style.display = 'none';
+          document.getElementById('searchInput').value = res.member.memberId;
+          handleSearch();
+        } else {
+          document.getElementById('linkAccountBox').style.display = 'block';
+          if (res.googleName) document.getElementById('regName').value = res.googleName;
+        }
+      });
+    }
+
+    function handleLinkGoogle() {
+      const btn = document.getElementById('btnLinkGoogle');
+      btn.innerText = 'กำลังผูกบัญชี...';
+      btn.disabled = true;
+
+      callApi('linkGoogleToExistingMember', {
+        payload: {
+          idToken: currentGoogleToken,
+          memberId: document.getElementById('linkMemberId').value,
+          contact: document.getElementById('linkContact').value
+        }
+      }).then(function(res) {
+        btn.innerText = 'ยืนยันผูกบัญชี NW';
+        btn.disabled = false;
+        showAlert('linkAlert', res.message, res.success);
+        if (res.success && res.member && res.member.found) {
+          document.getElementById('linkAccountBox').style.display = 'none';
+          document.getElementById('searchInput').value = res.member.memberId;
+          handleSearch();
+        }
+      });
+    }
+
+    function fillSelectWithProducts(selectEl, products) {
+      selectEl.innerHTML = '<option value="">-- เลือกชิ้นงานไม้ NW --</option>';
+      products.forEach(function(p) {
+        const opt = document.createElement('option');
+        opt.value = p; opt.text = p;
+        selectEl.appendChild(opt);
+      });
+      const otherOpt = document.createElement('option');
+      otherOpt.value = 'OTHER';
+      otherOpt.text = 'อื่นๆ / งานสั่งทำพิเศษ (พิมพ์ระบุเอง)';
+      selectEl.appendChild(otherOpt);
+    }
+
+    function populateProductDropdowns(products) {
+      const regSel = document.getElementById('regProductSelect');
+      const genSel = document.getElementById('genItem');
+      fillSelectWithProducts(regSel, products);
+      products.forEach(function(p) {
+        const opt2 = document.createElement('option');
+        opt2.value = p; opt2.text = p;
+        genSel.appendChild(opt2);
+      });
+    }
+
+    function addProductRow() {
+      const container = document.getElementById('regProductList');
+      const row = document.createElement('div');
+      row.className = 'product-row';
+
+      const inner = document.createElement('div');
+      inner.className = 'product-row-inner';
+
+      const ordInput = document.createElement('input');
+      ordInput.type = 'text';
+      ordInput.className = 'reg-order-input';
+      ordInput.placeholder = 'เช่น ORD-040';
+
+      const sel = document.createElement('select');
+      sel.className = 'reg-product-select';
+      fillSelectWithProducts(sel, globalProducts);
+      sel.onchange = function() { toggleCustomProductRow(sel); };
+
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'btn-remove-prod';
+      removeBtn.innerText = 'ลบ';
+      removeBtn.onclick = function() { row.remove(); };
+
+      inner.appendChild(ordInput);
+      inner.appendChild(sel);
+      inner.appendChild(removeBtn);
+
+      const customWrap = document.createElement('div');
+      customWrap.className = 'custom-prod-wrap';
+      const customInput = document.createElement('input');
+      customInput.type = 'text';
+      customInput.className = 'reg-custom-product';
+      customInput.placeholder = 'พิมพ์ชื่อชิ้นงานไม้ที่สั่งทำ';
+      customWrap.appendChild(customInput);
+
+      row.appendChild(inner);
+      row.appendChild(customWrap);
+      container.appendChild(row);
+    }
+
+    function toggleCustomProductRow(selectEl) {
+      const row = selectEl.closest('.product-row');
+      if (!row) return;
+      const customWrap = row.querySelector('.custom-prod-wrap');
+      if (customWrap) {
+        customWrap.style.display = (selectEl.value === 'OTHER') ? 'block' : 'none';
+      }
+    }
+
+    function applyPrefillParams() {
+      if (!PREFILL_PARAMS || typeof PREFILL_PARAMS !== 'object') return;
+      const pTab = (PREFILL_PARAMS.tab || '').toLowerCase();
+      const pName = PREFILL_PARAMS.name || '';
+      const pId = PREFILL_PARAMS.id || '';
+      const pItem = PREFILL_PARAMS.item || '';
+      const pOrder = PREFILL_PARAMS.order || '';
+      const pContact = PREFILL_PARAMS.contact || '';
+
+      if (PREFILL_PARAMS.lookup || (pId && pTab !== 'register' && !pItem && !pOrder)) {
+        const q = PREFILL_PARAMS.lookup || pId;
+        document.getElementById('searchInput').value = q;
+        document.getElementById('loyalty').scrollIntoView();
+        handleSearch();
+        return;
+      }
+
+      if (pTab === 'register' || pName || pItem || pOrder) {
+        switchTab('register', document.getElementById('btnTabRegister'));
+        document.getElementById('loyalty').scrollIntoView();
+        if (pName) {
+          document.getElementById('regName').value = pName;
+          document.getElementById('regTreeTag').value = pName;
+        }
+        if (pId) document.getElementById('regMemberId').value = pId;
+        if (pContact) document.getElementById('regContact').value = pContact;
+        if (pOrder) document.getElementById('regOrderNo').value = pOrder;
+
+        if (pItem) {
+          const sel = document.getElementById('regProductSelect');
+          let matched = false;
+          for (let i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].value === pItem) {
+              sel.selectedIndex = i;
+              matched = true;
+              break;
+            }
+          }
+          if (!matched) {
+            sel.value = 'OTHER';
+            toggleCustomProductRow(sel);
+            document.getElementById('regCustomProduct').value = pItem;
+          }
+        }
+      }
+    }
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + tabName).classList.add('active');
+    }
+
+    function showAlert(id, msg, isSuccess) {
+      const el = document.getElementById(id);
+      el.innerText = msg;
+      el.className = 'alert ' + (isSuccess ? 'success' : 'error');
+      el.style.display = 'block';
+    }
+
+    function handleSearch() {
+      const q = document.getElementById('searchInput').value;
+      const btn = document.getElementById('btnSearch');
+      document.getElementById('lookupAlert').style.display = 'none';
+      document.getElementById('prefAlert').style.display = 'none';
+      btn.innerText = 'กำลังค้นหา...';
+      btn.disabled = true;
+
+      callApi('lookupMember', { query: q }).then(function(res) {
+        btn.innerText = 'ตรวจสอบแต้มสะสม';
+        btn.disabled = false;
+
+        if (!res.found) {
+          document.getElementById('memberResult').style.display = 'none';
+          showAlert('lookupAlert', res.message, false);
+          return;
+        }
+
+        document.getElementById('memberResult').style.display = 'block';
+        document.getElementById('resId').innerText = res.memberId;
+        document.getElementById('resName').innerText = res.name;
+        document.getElementById('resStatus').innerText = 'สถานะ: ' + res.status + ' (สนับสนุน ' + res.orderCount + ' รายการ)';
+        document.getElementById('resPoints').innerText = res.points + ' แต้ม';
+        document.getElementById('resTrees').innerText = res.trees + ' ต้น';
+
+        const pct = Math.min(100, Math.round((res.remPoints / ptsPerTreeGlobal) * 100));
+        document.getElementById('resProgress').style.width = pct + '%';
+        document.getElementById('resProgressText').innerText =
+          'สะสมรอบนี้ ' + res.remPoints + '/' + ptsPerTreeGlobal + ' แต้ม (ขาดอีก ' + res.needPoints + ' แต้ม จะได้ต้นถัดไป)';
+
+        const histEl = document.getElementById('resHistoryList');
+        if (res.history && res.history.length > 0) {
+          histEl.innerHTML = res.history.map(function(h) {
+            return '<div class="history-item">' +
+              '<div><span class="ord-tag">' + h.orderId + '</span>' + h.item + '</div>' +
+              '<div style="font-weight:600; color:#2d5a30; white-space:nowrap;">+' + h.earnedPts + ' แต้ม</div>' +
+            '</div>';
+          }).join('');
+        } else {
+          histEl.innerHTML = '<div style="font-size:0.8rem; color:#554f47;">ยังไม่มีรายการบันทึก</div>';
+        }
+
+        document.getElementById('editRow').value = res.row;
+        document.getElementById('editMemberId').value = res.memberId;
+        document.getElementById('editContact').value = '';
+        document.getElementById('editContact').placeholder = res.maskedContact ? ('บันทึกไว้แล้ว: ' + res.maskedContact) : 'กรอกเบอร์โทร หรือ Line ID';
+        document.getElementById('editTreeTag').value = res.treeTag;
+        document.getElementById('editArea').value = res.area;
+        document.getElementById('editVolunteer').checked = !!res.isVolunteer;
+      });
+    }
+
+    function handleSavePref() {
+      const btn = document.getElementById('btnSavePref');
+      btn.innerText = 'กำลังบันทึก...';
+      btn.disabled = true;
+
+      const payload = {
+        row: document.getElementById('editRow').value,
+        memberId: document.getElementById('editMemberId').value,
+        contact: document.getElementById('editContact').value,
+        treeTag: document.getElementById('editTreeTag').value,
+        area: document.getElementById('editArea').value,
+        volunteer: document.getElementById('editVolunteer').checked
+      };
+
+      callApi('updateMemberPreferences', { payload: payload }).then(function(res) {
+        btn.innerText = 'บันทึกข้อมูลป้ายต้นไม้';
+        btn.disabled = false;
+        showAlert('prefAlert', res.message, res.success);
+      });
+    }
+
+    function resetProductRows() {
+      const container = document.getElementById('regProductList');
+      const rows = container.querySelectorAll('.product-row');
+      rows.forEach(function(row, idx) {
+        if (idx === 0) {
+          const ordInput = row.querySelector('.reg-order-input');
+          if (ordInput) ordInput.value = '';
+          const sel = row.querySelector('.reg-product-select');
+          if (sel) {
+            sel.selectedIndex = 0;
+            toggleCustomProductRow(sel);
+          }
+          const customInput = row.querySelector('.reg-custom-product');
+          if (customInput) customInput.value = '';
+        } else {
+          row.remove();
+        }
+      });
+    }
+
+    function handleRegister() {
+      const btn = document.getElementById('btnReg');
+      btn.innerText = 'กำลังส่งข้อมูล...';
+      btn.disabled = true;
+
+      const items = [];
+      const refParts = [];
+      document.querySelectorAll('#regProductList .product-row').forEach(function(row) {
+        const ordInput = row.querySelector('.reg-order-input');
+        const sel = row.querySelector('.reg-product-select');
+        const customInput = row.querySelector('.reg-custom-product');
+
+        const orderId = ordInput ? ordInput.value.trim().toUpperCase() : '';
+        const val = sel ? sel.value : '';
+        const prodName = (val === 'OTHER')
+          ? (customInput ? customInput.value.trim() : '')
+          : val.trim();
+
+        if (orderId || prodName) {
+          items.push({ orderId: orderId, name: prodName });
+          if (orderId && prodName) refParts.push('[' + orderId + '] ' + prodName);
+          else if (orderId) refParts.push('[' + orderId + ']');
+          else refParts.push(prodName);
+        }
+      });
+
+      const form = {
+        idToken: currentGoogleToken,
+        name: document.getElementById('regName').value,
+        contact: document.getElementById('regContact').value,
+        memberId: document.getElementById('regMemberId').value,
+        googleEmail: currentGoogleEmail,
+        orderRef: refParts.length > 0 ? refParts.join(', ') : '-',
+        items: items,
+        treeTag: document.getElementById('regTreeTag').value,
+        area: document.getElementById('regArea').value,
+        volunteer: document.getElementById('regVolunteer').checked
+      };
+
+      callApi('submitRegistration', { form: form }).then(function(res) {
+        btn.innerText = 'ส่งข้อมูลลงทะเบียนรับแต้ม';
+        btn.disabled = false;
+        showAlert('regAlert', res.message, res.success);
+        if (res.success) {
+          document.getElementById('regName').value = '';
+          document.getElementById('regContact').value = '';
+          document.getElementById('regMemberId').value = '';
+          resetProductRows();
+          document.getElementById('regTreeTag').value = '';
+          document.getElementById('regVolunteer').checked = false;
+        }
+      });
+    }
+
+    function buildPrefillUrl() {
+      if (!baseWebAppUrl) return;
+      const params = new URLSearchParams();
+      params.set('tab', 'register');
+
+      const name = document.getElementById('genName').value.trim();
+      const id = document.getElementById('genId').value.trim();
+      const item = document.getElementById('genItem').value.trim();
+      const order = document.getElementById('genOrder').value.trim();
+
+      if (name) params.set('name', name);
+      if (id) params.set('id', id);
+      if (item) params.set('item', item);
+      if (order) params.set('order', order);
+
+      document.getElementById('generatedUrl').value = baseWebAppUrl + '?' + params.toString();
+    }
+
+    function copyGeneratedUrl() {
+      const input = document.getElementById('generatedUrl');
+      input.select();
+      input.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(input.value);
+      const alertEl = document.getElementById('copyAlert');
+      alertEl.style.display = 'block';
+      setTimeout(() => { alertEl.style.display = 'none'; }, 2500);
+    }
+  </script>
+</body>
+</html>
