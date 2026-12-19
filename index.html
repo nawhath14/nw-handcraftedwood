@@ -504,11 +504,11 @@
 
               <label>พื้นที่ปลูกป่าที่สนใจเข้าร่วมหรือสนับสนุน</label>
               <select id="regArea">
+                <option value="ไม่ระบุ">ไม่ระบุ (ให้ทีมงาน NW จัดสรรพื้นที่)</option>
                 <option value="บ้านขุนสถาน">บ้านขุนสถาน</option>
                 <option value="บ้านสบปืน">บ้านสบปืน</option>
                 <option value="บ้านพะกอยวา">บ้านพะกอยวา</option>
                 <option value="ศูนย์เรียนรู้ศาสตร์พอเพียงพรรณา">ศูนย์เรียนรู้ศาสตร์พอเพียงพรรณา</option>
-                <option value="ไม่ระบุ">ไม่ระบุ (ให้ทีมงาน NW จัดสรรพื้นที่)</option>
               </select>
 
               <label class="check-row">
@@ -748,7 +748,7 @@
         document.getElementById('googleUserBar').style.display = 'block';
         document.getElementById('googleUserBar').innerText = 'เข้าสู่ระบบแล้ว: ' + res.googleEmail;
 
-        if (res.linked && res.member && res.member.found) {
+        renderMemberResult(res.member); {
           document.getElementById('linkAccountBox').style.display = 'none';
           document.getElementById('searchInput').value = res.member.memberId;
           handleSearch();
@@ -776,12 +776,16 @@
         showAlert('linkAlert', res.message, res.success);
         if (res.success && res.member && res.member.found) {
           document.getElementById('linkAccountBox').style.display = 'none';
-          document.getElementById('searchInput').value = res.member.memberId;
-          handleSearch();
+          document.getElementById('lookupAlert').style.display = 'none';
+          renderMemberResult(res.member);
         }
+      }).catch(function(err) {
+        btn.innerText = 'ยืนยันผูกบัญชี NW';
+        btn.disabled = false;
+        showAlert('linkAlert', 'เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่ครับ', false);
       });
     }
-
+    
     function fillSelectWithProducts(selectEl, products) {
       selectEl.innerHTML = '<option value="">-- เลือกชิ้นงานไม้ NW --</option>';
       products.forEach(function(p) {
@@ -917,6 +921,40 @@
       el.style.display = 'block';
     }
 
+    function renderMemberResult(res) {
+      document.getElementById('memberResult').style.display = 'block';
+      document.getElementById('resId').innerText = res.memberId;
+      document.getElementById('resName').innerText = res.name;
+      document.getElementById('resStatus').innerText = 'สถานะ: ' + res.status + ' (สนับสนุน ' + res.orderCount + ' รายการ)';
+      document.getElementById('resPoints').innerText = res.points + ' แต้ม';
+      document.getElementById('resTrees').innerText = res.trees + ' ต้น';
+
+      const pct = Math.min(100, Math.round((res.remPoints / ptsPerTreeGlobal) * 100));
+      document.getElementById('resProgress').style.width = pct + '%';
+      document.getElementById('resProgressText').innerText =
+        'สะสมรอบนี้ ' + res.remPoints + '/' + ptsPerTreeGlobal + ' แต้ม (ขาดอีก ' + res.needPoints + ' แต้ม จะได้ต้นถัดไป)';
+
+      const histEl = document.getElementById('resHistoryList');
+      if (res.history && res.history.length > 0) {
+        histEl.innerHTML = res.history.map(function(h) {
+          return '<div class="history-item">' +
+            '<div><span class="ord-tag">' + h.orderId + '</span>' + h.item + '</div>' +
+            '<div style="font-weight:600; color:#2d5a30; white-space:nowrap;">+' + h.earnedPts + ' แต้ม</div>' +
+          '</div>';
+        }).join('');
+      } else {
+        histEl.innerHTML = '<div style="font-size:0.8rem; color:#554f47;">ยังไม่มีรายการบันทึก</div>';
+      }
+
+      document.getElementById('editRow').value = res.row;
+      document.getElementById('editMemberId').value = res.memberId;
+      document.getElementById('editContact').value = '';
+      document.getElementById('editContact').placeholder = res.maskedContact ? ('บันทึกไว้แล้ว: ' + res.maskedContact) : 'กรอกเบอร์โทร หรือ Line ID';
+      document.getElementById('editTreeTag').value = res.treeTag;
+      document.getElementById('editArea').value = res.area;
+      document.getElementById('editVolunteer').checked = !!res.isVolunteer;
+    }
+    
     function handleSearch() {
       if (!currentGoogleToken) {
         showAlert('lookupAlert', 'กรุณากดลงชื่อเข้าใช้ด้วย Google ก่อนตรวจสอบแต้มสะสมครับ', false);
